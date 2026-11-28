@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            mlb: MlbApi { inner: Arc::clone(&inner) },
+            mlb: MlbApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -220,7 +222,10 @@ pub struct MlbStatcastAbsChallengesParams {
     pub data_count: Option<String>,
     #[serde(rename = "min_challenges", skip_serializing_if = "Option::is_none")]
     pub min_challenges: Option<String>,
-    #[serde(rename = "min_opponent_challenges", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_opponent_challenges",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_opponent_challenges: Option<String>,
     #[serde(rename = "level", skip_serializing_if = "Option::is_none")]
     pub level: Option<String>,
@@ -498,7 +503,10 @@ pub struct MlbStatcastBattedBallParams {
     pub pitch_hand: Option<String>,
     #[serde(rename = "pitch_types", skip_serializing_if = "Option::is_none")]
     pub pitch_types: Option<Vec<String>>,
-    #[serde(rename = "include_league_average", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "include_league_average",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub include_league_average: Option<bool>,
     #[serde(rename = "sort", skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
@@ -856,17 +864,29 @@ pub struct MlbStatcastFirstBaseReceivingParams {
     pub date_end: Option<String>,
     #[serde(rename = "fielder_3_hand", skip_serializing_if = "Option::is_none")]
     pub fielder_3_hand: Option<String>,
-    #[serde(rename = "min_height_in_inches", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_height_in_inches",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_height_in_inches: Option<String>,
-    #[serde(rename = "is_hit_into_play_field_out", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_hit_into_play_field_out",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_hit_into_play_field_out: Option<String>,
     #[serde(rename = "runners_on_cd[]", skip_serializing_if = "Option::is_none")]
     pub runners_on_cd: Option<Vec<String>>,
     #[serde(rename = "throw_pos_id[]", skip_serializing_if = "Option::is_none")]
     pub throw_pos_id: Option<Vec<String>>,
-    #[serde(rename = "throw_height_code[]", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "throw_height_code[]",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub throw_height_code: Option<Vec<String>>,
-    #[serde(rename = "throw_location_code_full[]", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "throw_location_code_full[]",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub throw_location_code_full: Option<Vec<String>>,
     #[serde(rename = "bin_time_X10[]", skip_serializing_if = "Option::is_none")]
     pub bin_time_x10: Option<Vec<String>>,
@@ -906,17 +926,29 @@ pub struct MlbStatcastFirstBaseReceivingDetailsParams {
     pub date_end: Option<String>,
     #[serde(rename = "fielder_3_hand", skip_serializing_if = "Option::is_none")]
     pub fielder_3_hand: Option<String>,
-    #[serde(rename = "min_height_in_inches", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_height_in_inches",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_height_in_inches: Option<String>,
-    #[serde(rename = "is_hit_into_play_field_out", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_hit_into_play_field_out",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_hit_into_play_field_out: Option<String>,
     #[serde(rename = "runners_on_cd[]", skip_serializing_if = "Option::is_none")]
     pub runners_on_cd: Option<Vec<String>>,
     #[serde(rename = "throw_pos_id[]", skip_serializing_if = "Option::is_none")]
     pub throw_pos_id: Option<Vec<String>>,
-    #[serde(rename = "throw_height_code[]", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "throw_height_code[]",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub throw_height_code: Option<Vec<String>>,
-    #[serde(rename = "throw_location_code_full[]", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "throw_location_code_full[]",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub throw_location_code_full: Option<Vec<String>>,
     #[serde(rename = "bin_time_X10[]", skip_serializing_if = "Option::is_none")]
     pub bin_time_x10: Option<Vec<String>>,
@@ -1595,102 +1627,150 @@ pub struct MlbApi {
 
 impl MlbApi {
     pub async fn discovery(&self, params: MlbDiscoveryParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-discovery", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-discovery", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn editorial_feed(
         &self,
         params: MlbEditorialFeedParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-editorial-feed", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-editorial-feed", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn game(&self, params: MlbGameParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-game", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-game", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn game_boxscore(&self, params: MlbGameBoxscoreParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-game-boxscore", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-game-boxscore", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn game_play_by_play(
         &self,
         params: MlbGamePlayByPlayParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-game-play-by-play", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-game-play-by-play", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn league_leaders(
         &self,
         params: MlbLeagueLeadersParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-league-leaders", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-league-leaders", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn league_stats(&self, params: MlbLeagueStatsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-league-stats", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-league-stats", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn player(&self, params: MlbPlayerParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-player", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-player", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn player_stats(&self, params: MlbPlayerStatsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-player-stats", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-player-stats", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn prospect_rankings(
         &self,
         params: MlbProspectRankingsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-prospect-rankings", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-prospect-rankings", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn prospect_stats(
         &self,
         params: MlbProspectStatsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-prospect-stats", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-prospect-stats", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn schedule(&self, params: MlbScheduleParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-schedule", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-schedule", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search(&self, params: MlbSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-search", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-search", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn standings(&self, params: MlbStandingsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-standings", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-standings", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_abs_challenges(
         &self,
         params: MlbStatcastAbsChallengesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-abs-challenges", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-abs-challenges",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_active_spin(
         &self,
         params: MlbStatcastActiveSpinParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-active-spin", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-active-spin",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_arm_angle(
         &self,
         params: MlbStatcastArmAngleParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-arm-angle", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-arm-angle", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_arm_strength(
         &self,
         params: MlbStatcastArmStrengthParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-arm-strength", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-arm-strength",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_arm_strength_player(
@@ -1710,49 +1790,87 @@ impl MlbApi {
         &self,
         params: MlbStatcastArmValueParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-arm-value", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-arm-value", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_arm_value_details(
         &self,
         params: MlbStatcastArmValueDetailsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-arm-value-details", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-arm-value-details",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_baserunning(
         &self,
         params: MlbStatcastBaserunningParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-baserunning", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-baserunning",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_bat_tracking(
         &self,
         params: MlbStatcastBatTrackingParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-bat-tracking", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-bat-tracking",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_batted_ball(
         &self,
         params: MlbStatcastBattedBallParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-batted-ball", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-batted-ball",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_birthday_index(
         &self,
         params: MlbStatcastBirthdayIndexParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-birthday-index", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-birthday-index",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_catcher_blocking(
         &self,
         params: MlbStatcastCatcherBlockingParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-catcher-blocking", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-catcher-blocking",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_catcher_blocking_details(
@@ -1772,7 +1890,13 @@ impl MlbApi {
         &self,
         params: MlbStatcastCatcherFramingParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-catcher-framing", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-catcher-framing",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_catcher_framing_details(
@@ -1792,21 +1916,39 @@ impl MlbApi {
         &self,
         params: MlbStatcastCatcherPopTimeParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-catcher-pop-time", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-catcher-pop-time",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_catcher_stance(
         &self,
         params: MlbStatcastCatcherStanceParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-catcher-stance", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-catcher-stance",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_catcher_throwing(
         &self,
         params: MlbStatcastCatcherThrowingParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-catcher-throwing", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-catcher-throwing",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_catcher_throwing_details(
@@ -1826,14 +1968,22 @@ impl MlbApi {
         &self,
         params: MlbStatcastExpectedParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-expected", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-expected", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_fielding_run_value(
         &self,
         params: MlbStatcastFieldingRunValueParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-fielding-run-value", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-fielding-run-value",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_first_base_receiving(
@@ -1866,43 +2016,73 @@ impl MlbApi {
         &self,
         params: MlbStatcastHomeRunsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-home-runs", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-home-runs", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_home_runs_details(
         &self,
         params: MlbStatcastHomeRunsDetailsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-home-runs-details", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-home-runs-details",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast(&self, params: MlbStatcastParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_oaa(&self, params: MlbStatcastOaaParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-oaa", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-oaa", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_park_factors(
         &self,
         params: MlbStatcastParkFactorsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-park-factors", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-park-factors",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_percentile(
         &self,
         params: MlbStatcastPercentileParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-percentile", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-percentile",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_pitch_arsenal(
         &self,
         params: MlbStatcastPitchArsenalParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-pitch-arsenal", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-pitch-arsenal",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_pitch_arsenal_details(
@@ -1922,63 +2102,109 @@ impl MlbApi {
         &self,
         params: MlbStatcastPitchArsenalsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-pitch-arsenals", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-pitch-arsenals",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_pitch_movement(
         &self,
         params: MlbStatcastPitchMovementParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-pitch-movement", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-pitch-movement",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_pitch_tempo(
         &self,
         params: MlbStatcastPitchTempoParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-pitch-tempo", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-pitch-tempo",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_pitch_tempo_player(
         &self,
         params: MlbStatcastPitchTempoPlayerParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-pitch-tempo-player", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-pitch-tempo-player",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_pitch_timer(
         &self,
         params: MlbStatcastPitchTimerParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-pitch-timer", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-pitch-timer",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_player_details(
         &self,
         params: MlbStatcastPlayerDetailsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-player-details", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-player-details",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_rolling(
         &self,
         params: MlbStatcastRollingParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-rolling", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-rolling", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_run_value(
         &self,
         params: MlbStatcastRunValueParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-run-value", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-statcast-run-value", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn statcast_running_game(
         &self,
         params: MlbStatcastRunningGameParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-running-game", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-running-game",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_running_game_details(
@@ -1998,28 +2224,52 @@ impl MlbApi {
         &self,
         params: MlbStatcastSprintSpeedParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-sprint-speed", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-sprint-speed",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_sprint_speed_teams(
         &self,
         params: MlbStatcastSprintSpeedTeamsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-sprint-speed-teams", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-sprint-speed-teams",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_swing_path(
         &self,
         params: MlbStatcastSwingPathParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-swing-path", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-swing-path",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_swing_timing(
         &self,
         params: MlbStatcastSwingTimingParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-swing-timing", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-swing-timing",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_swing_timing_details(
@@ -2039,30 +2289,49 @@ impl MlbApi {
         &self,
         params: MlbStatcastTopPerformersParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-top-performers", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-top-performers",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn statcast_year_to_year(
         &self,
         params: MlbStatcastYearToYearParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-statcast-year-to-year", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "mlb-statcast-year-to-year",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn team_roster(&self, params: MlbTeamRosterParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-team-roster", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-team-roster", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn team_stats(&self, params: MlbTeamStatsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-team-stats", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-team-stats", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn teams(&self, params: MlbTeamsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-teams", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-teams", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn transactions(&self, params: MlbTransactionsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mlb-transactions", &params, RequestOptions::default()).await
+        self.inner
+            .call("mlb-transactions", &params, RequestOptions::default())
+            .await
     }
-
 }
