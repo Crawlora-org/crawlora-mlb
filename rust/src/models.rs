@@ -17,14 +17,20 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbBoxscorePlayer {
-    #[serde(rename = "batting_order", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "batting_order",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub batting_order: Option<String>,
     #[serde(rename = "person", default, skip_serializing_if = "Option::is_none")]
     pub person: Option<ModelMlbNamedRef>,
     #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<String>,
     #[serde(rename = "stats", default, skip_serializing_if = "Option::is_none")]
-    pub stats: Option<std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>>>,
+    pub stats: Option<
+        std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>>,
+    >,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -33,13 +39,21 @@ pub struct ModelMlbBoxscorePlayer {
 pub struct ModelMlbBoxscoreResponse {
     #[serde(rename = "away", default, skip_serializing_if = "Option::is_none")]
     pub away: Option<ModelMlbBoxscoreTeam>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_id", default, skip_serializing_if = "Option::is_none")]
     pub game_id: Option<i64>,
     #[serde(rename = "home", default, skip_serializing_if = "Option::is_none")]
     pub home: Option<ModelMlbBoxscoreTeam>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -51,8 +65,14 @@ pub struct ModelMlbBoxscoreTeam {
     pub players: Option<Vec<ModelMlbBoxscorePlayer>>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<ModelMlbTeamRef>,
-    #[serde(rename = "team_stats", default, skip_serializing_if = "Option::is_none")]
-    pub team_stats: Option<std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(
+        rename = "team_stats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub team_stats: Option<
+        std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>>,
+    >,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -71,7 +91,11 @@ pub struct ModelMlbDecision {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbEditorialFeedResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -83,7 +107,11 @@ pub struct ModelMlbEditorialFeedResponse {
     pub skip: Option<i64>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -91,7 +119,11 @@ pub struct ModelMlbEditorialFeedResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbEnumValue {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -101,19 +133,35 @@ pub struct ModelMlbEnumValue {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbGameResponse {
-    #[serde(rename = "away_boxscore", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "away_boxscore",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub away_boxscore: Option<ModelMlbTeamBoxscore>,
     #[serde(rename = "decisions", default, skip_serializing_if = "Option::is_none")]
     pub decisions: Option<ModelMlbDecision>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game", default, skip_serializing_if = "Option::is_none")]
     pub game: Option<ModelMlbGameSummary>,
-    #[serde(rename = "home_boxscore", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "home_boxscore",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub home_boxscore: Option<ModelMlbTeamBoxscore>,
     #[serde(rename = "linescore", default, skip_serializing_if = "Option::is_none")]
     pub linescore: Option<ModelMlbLinescore>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -123,7 +171,11 @@ pub struct ModelMlbGameResponse {
 pub struct ModelMlbGameSide {
     #[serde(rename = "losses", default, skip_serializing_if = "Option::is_none")]
     pub losses: Option<i64>,
-    #[serde(rename = "probable_pitcher", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "probable_pitcher",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub probable_pitcher: Option<ModelMlbNamedRef>,
     #[serde(rename = "score", default, skip_serializing_if = "Option::is_none")]
     pub score: Option<i64>,
@@ -155,11 +207,19 @@ pub struct ModelMlbGameSummary {
     pub away: Option<ModelMlbGameSide>,
     #[serde(rename = "day_night", default, skip_serializing_if = "Option::is_none")]
     pub day_night: Option<String>,
-    #[serde(rename = "double_header", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "double_header",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub double_header: Option<String>,
     #[serde(rename = "game_date", default, skip_serializing_if = "Option::is_none")]
     pub game_date: Option<String>,
-    #[serde(rename = "game_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_number: Option<i64>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
@@ -167,13 +227,25 @@ pub struct ModelMlbGameSummary {
     pub home: Option<ModelMlbGameSide>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(rename = "official_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "official_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub official_date: Option<String>,
-    #[serde(rename = "scheduled_innings", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scheduled_innings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scheduled_innings: Option<i64>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<String>,
-    #[serde(rename = "series_description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "series_description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub series_description: Option<String>,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<ModelMlbGameStatus>,
@@ -195,13 +267,21 @@ pub struct ModelMlbImageRef {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbInning {
-    #[serde(rename = "away_errors", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "away_errors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub away_errors: Option<i64>,
     #[serde(rename = "away_hits", default, skip_serializing_if = "Option::is_none")]
     pub away_hits: Option<i64>,
     #[serde(rename = "away_runs", default, skip_serializing_if = "Option::is_none")]
     pub away_runs: Option<i64>,
-    #[serde(rename = "home_errors", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "home_errors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub home_errors: Option<i64>,
     #[serde(rename = "home_hits", default, skip_serializing_if = "Option::is_none")]
     pub home_hits: Option<i64>,
@@ -253,17 +333,29 @@ pub struct ModelMlbLeaderEntry {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbLeagueLeadersResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<String>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "results", default, skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<ModelMlbLeaderCategory>>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -271,25 +363,45 @@ pub struct ModelMlbLeagueLeadersResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbLinescore {
-    #[serde(rename = "away_errors", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "away_errors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub away_errors: Option<i64>,
     #[serde(rename = "away_hits", default, skip_serializing_if = "Option::is_none")]
     pub away_hits: Option<i64>,
     #[serde(rename = "away_runs", default, skip_serializing_if = "Option::is_none")]
     pub away_runs: Option<i64>,
-    #[serde(rename = "current_inning", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "current_inning",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub current_inning: Option<i64>,
-    #[serde(rename = "home_errors", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "home_errors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub home_errors: Option<i64>,
     #[serde(rename = "home_hits", default, skip_serializing_if = "Option::is_none")]
     pub home_hits: Option<i64>,
     #[serde(rename = "home_runs", default, skip_serializing_if = "Option::is_none")]
     pub home_runs: Option<i64>,
-    #[serde(rename = "inning_state", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "inning_state",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub inning_state: Option<String>,
     #[serde(rename = "innings", default, skip_serializing_if = "Option::is_none")]
     pub innings: Option<Vec<ModelMlbInning>>,
-    #[serde(rename = "scheduled_innings", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scheduled_innings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scheduled_innings: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -299,581 +411,1721 @@ pub struct ModelMlbLinescore {
 pub struct ModelMlbMlbdiscoveryResponse {
     #[serde(rename = "divisions", default, skip_serializing_if = "Option::is_none")]
     pub divisions: Option<Vec<ModelMlbNamedRef>>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "leader_categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "leader_categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub leader_categories: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "leagues", default, skip_serializing_if = "Option::is_none")]
     pub leagues: Option<Vec<ModelMlbNamedRef>>,
-    #[serde(rename = "prospect_date_ranges", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_date_ranges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_date_ranges: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_minimum_pa", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_minimum_pa",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_minimum_pa: Option<Vec<i64>>,
-    #[serde(rename = "prospect_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_ranking_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_ranking_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_ranking_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_ranking_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_ranking_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_ranking_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_ranking_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_ranking_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_ranking_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_ranking_teams", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_ranking_teams",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_ranking_teams: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_ranking_views", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_ranking_views",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_ranking_views: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prospect_ranking_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prospect_ranking_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prospect_ranking_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "roster_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "roster_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub roster_types: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "sections", default, skip_serializing_if = "Option::is_none")]
     pub sections: Option<Vec<ModelMlbNavigationItem>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "sports", default, skip_serializing_if = "Option::is_none")]
     pub sports: Option<Vec<ModelMlbNamedRef>>,
-    #[serde(rename = "standings_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "standings_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub standings_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "stat_groups", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "stat_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub stat_groups: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "stat_hitter_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "stat_hitter_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub stat_hitter_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "stat_player_pools", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "stat_player_pools",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub stat_player_pools: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "stat_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "stat_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub stat_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_abs_challenge_filters", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_abs_challenge_filters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_abs_challenge_filters: Option<ModelMlbStatcastAbschallengeFilters>,
-    #[serde(rename = "statcast_active_spin_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_active_spin_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_active_spin_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_active_spin_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_active_spin_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_active_spin_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_active_spin_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_active_spin_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_active_spin_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_active_spin_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_active_spin_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_active_spin_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_active_spin_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_active_spin_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_active_spin_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_group_by", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_group_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_group_by: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_group_minimum_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_group_minimum_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_group_minimum_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_pitch_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_angle_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_angle_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_angle_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_min_throws", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_min_throws",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_min_throws: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_strength_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_strength_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_strength_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_max_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_max_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_max_year: Option<i64>,
-    #[serde(rename = "statcast_arm_value_min_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_min_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_min_year: Option<i64>,
-    #[serde(rename = "statcast_arm_value_minimum_opportunities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_minimum_opportunities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_minimum_opportunities: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_situations", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_situations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_situations: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_split_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_split_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_split_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_with_team_only: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_arm_value_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_arm_value_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_arm_value_years: Option<Vec<i64>>,
-    #[serde(rename = "statcast_baserunning_filters", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_baserunning_filters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_baserunning_filters: Option<ModelMlbStatcastBaserunningFilters>,
-    #[serde(rename = "statcast_bat_tracking_attack_zones", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_attack_zones",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_attack_zones: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_bat_sides", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_bat_sides",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_bat_sides: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_contact_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_contact_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_contact_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_counts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_counts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_counts: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_group_by", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_group_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_group_by: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_hard_hit_values", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_hard_hit_values",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_hard_hit_values: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_min_group_swings", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_min_group_swings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_min_group_swings: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_min_swings", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_min_swings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_min_swings: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_pitch_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_pitch_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_pitch_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_pitch_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_bat_tracking_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_bat_tracking_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_bat_tracking_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_max_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_max_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_max_year: Option<i64>,
-    #[serde(rename = "statcast_batted_ball_min_splits", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_min_splits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_min_splits: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_min_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_min_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_min_year: Option<i64>,
-    #[serde(rename = "statcast_batted_ball_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_pitch_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_sides", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_sides",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_sides: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_split_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_split_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_split_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_splits", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_splits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_splits: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_batted_ball_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_batted_ball_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_batted_ball_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_blocking_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_blocking_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_blocking_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_ball_strike", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_ball_strike",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_ball_strike: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_bat_sides", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_bat_sides",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_bat_sides: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_calls", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_calls",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_calls: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_min_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_min_results", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_min_results",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_min_results: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_pitch_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_pitch_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_pitch_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_pitch_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_framing_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_framing_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_framing_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_pop_time_min_2b_attempts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_pop_time_min_2b_attempts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_pop_time_min_2b_attempts: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_pop_time_min_3b_attempts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_pop_time_min_3b_attempts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_pop_time_min_3b_attempts: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_pop_time_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_pop_time_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_pop_time_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_pop_time_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_pop_time_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_pop_time_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_pop_time_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_pop_time_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_pop_time_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_pop_time_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_pop_time_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_pop_time_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_group_by", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_group_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_group_by: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_knee_codes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_knee_codes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_knee_codes: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_min_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_min_results", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_min_results",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_min_results: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_pitch_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_sides", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_sides",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_sides: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_stance_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_stance_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_stance_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_minimum_attempts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_minimum_attempts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_minimum_attempts: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_target_bases", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_target_bases",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_target_bases: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_catcher_throwing_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_catcher_throwing_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_catcher_throwing_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_entity_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_entity_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_entity_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_expected_filter_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_filter_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_filter_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_expected_max_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_max_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_max_year: Option<i64>,
-    #[serde(rename = "statcast_expected_min_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_min_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_min_year: Option<i64>,
-    #[serde(rename = "statcast_expected_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_expected_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_expected_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_expected_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_expected_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_expected_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_batting_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_batting_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_batting_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_fielding_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_fielding_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_fielding_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_group_by", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_group_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_group_by: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_fielding_run_value_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_fielding_run_value_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_fielding_run_value_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_field_out_values", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_field_out_values",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_field_out_values: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_minimum_heights", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_minimum_heights",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_minimum_heights: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_minimum_split_values", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_minimum_split_values",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_minimum_split_values: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_runner_states", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_runner_states",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_runner_states: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_secondary_splits", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_secondary_splits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_secondary_splits: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_split_year_values", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_split_year_values",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_split_year_values: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_throw_heights", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_throw_heights",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_throw_heights: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_throw_locations", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_throw_locations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_throw_locations: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_throw_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_throw_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_throw_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_time_bins", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_time_bins",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_time_bins: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_first_base_receiving_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_first_base_receiving_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_first_base_receiving_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_categories: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_minimum_home_runs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_minimum_home_runs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_minimum_home_runs: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_player_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_player_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_player_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_home_runs_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_home_runs_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_home_runs_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_leaderboards", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_leaderboards",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_leaderboards: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_max_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_max_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_max_year: Option<i64>,
-    #[serde(rename = "statcast_min_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_min_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_min_year: Option<i64>,
-    #[serde(rename = "statcast_minimum_bbe", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_minimum_bbe",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_minimum_bbe: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_max_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_max_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_max_year: Option<i64>,
-    #[serde(rename = "statcast_oaa_min_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_min_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_min_year: Option<i64>,
-    #[serde(rename = "statcast_oaa_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_ranges", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_ranges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_ranges: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_roles", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_roles",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_roles: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_oaa_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_oaa_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_oaa_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_bat_sides", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_bat_sides",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_bat_sides: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_conditions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_conditions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_conditions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_dimension_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_dimension_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_dimension_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_parks", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_parks",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_parks: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_rolling_windows", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_rolling_windows",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_rolling_windows: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_statcast_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_statcast_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_statcast_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_stats", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_stats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_stats: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_park_factor_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_park_factor_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_park_factor_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_batter_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_batter_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_batter_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_batter_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_batter_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_batter_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_comparators", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_comparators",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_comparators: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_pitcher_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_pitcher_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_pitcher_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_pitcher_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_pitcher_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_pitcher_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_percentile_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_percentile_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_percentile_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_min_pa", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_min_pa",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_min_pa: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_min_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_pitch_aliases", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_pitch_aliases",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_pitch_aliases: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_pitch_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenal_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenal_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenal_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_minimum_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_minimum_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_minimum_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_spin_cutoff_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_spin_cutoff_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_spin_cutoff_year: Option<i64>,
-    #[serde(rename = "statcast_pitch_arsenals_team_abbreviations", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_team_abbreviations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_team_abbreviations: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_arsenals_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_arsenals_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_arsenals_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_movement_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_movement_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_movement_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_movement_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_movement_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_movement_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_movement_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_movement_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_movement_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_movement_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_movement_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_movement_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_movement_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_movement_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_movement_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_movement_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_movement_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_movement_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_minimum_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_minimum_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_minimum_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_player_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_player_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_player_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_split_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_split_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_split_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_with_team_only: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_tempo_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_tempo_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_tempo_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_chart_sorts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_chart_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_chart_sorts: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_include_zeroes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_include_zeroes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_include_zeroes: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_minimum_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_minimum_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_minimum_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_pitch_timer_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_pitch_timer_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_pitch_timer_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_player_detail_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_player_detail_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_player_detail_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_rolling_metrics", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_rolling_metrics",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_rolling_metrics: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_rolling_roles", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_rolling_roles",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_rolling_roles: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_rolling_window_pa_values", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_rolling_window_pa_values",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_rolling_window_pa_values: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_groups", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_groups: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_leverages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_leverages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_leverages: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_minimums", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_minimums",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_minimums: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_subtypes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_subtypes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_subtypes: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_run_value_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_run_value_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_run_value_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_running_game_filters", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_running_game_filters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_running_game_filters: Option<ModelMlbStatcastRunningGameFilters>,
-    #[serde(rename = "statcast_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_minimum_runs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_minimum_runs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_minimum_runs: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_positions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_positions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_positions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_team_abbreviations", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_team_abbreviations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_team_abbreviations: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_team_ids: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_sprint_speed_team_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_sprint_speed_team_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_sprint_speed_team_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_path_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_path_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_path_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_path_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_path_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_path_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_path_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_path_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_path_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_flags", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_flags",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_flags: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_groups_x", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_groups_x",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_groups_x: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_groups_y", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_groups_y",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_groups_y: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_groups_z", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_groups_z",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_groups_z: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_splits", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_splits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_splits: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_swing_timing_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_swing_timing_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_swing_timing_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_top_performers_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_top_performers_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_top_performers_years: Option<Vec<i64>>,
-    #[serde(rename = "statcast_year_to_year_comparison_years", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_year_to_year_comparison_years",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_year_to_year_comparison_years: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_year_to_year_groups", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_year_to_year_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_year_to_year_groups: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_year_to_year_sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_year_to_year_sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_year_to_year_sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "statcast_year_to_year_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "statcast_year_to_year_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub statcast_year_to_year_types: Option<Vec<ModelMlbEnumValue>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -905,23 +2157,43 @@ pub struct ModelMlbNavigationItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbPlay {
-    #[serde(rename = "at_bat_index", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "at_bat_index",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub at_bat_index: Option<i64>,
     #[serde(rename = "batter", default, skip_serializing_if = "Option::is_none")]
     pub batter: Option<ModelMlbNamedRef>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "event", default, skip_serializing_if = "Option::is_none")]
     pub event: Option<String>,
-    #[serde(rename = "event_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "event_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub event_type: Option<String>,
     #[serde(rename = "events", default, skip_serializing_if = "Option::is_none")]
     pub events: Option<Vec<ModelMlbPlayEvent>>,
-    #[serde(rename = "half_inning", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "half_inning",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub half_inning: Option<String>,
     #[serde(rename = "inning", default, skip_serializing_if = "Option::is_none")]
     pub inning: Option<i64>,
-    #[serde(rename = "is_complete", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_complete",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_complete: Option<bool>,
     #[serde(rename = "pitcher", default, skip_serializing_if = "Option::is_none")]
     pub pitcher: Option<ModelMlbNamedRef>,
@@ -931,13 +2203,21 @@ pub struct ModelMlbPlay {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbPlayByPlayResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_id", default, skip_serializing_if = "Option::is_none")]
     pub game_id: Option<i64>,
     #[serde(rename = "plays", default, skip_serializing_if = "Option::is_none")]
     pub plays: Option<Vec<ModelMlbPlay>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -947,7 +2227,11 @@ pub struct ModelMlbPlayByPlayResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbPlayEvent {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "details", default, skip_serializing_if = "Option::is_none")]
     pub details: Option<std::collections::BTreeMap<String, serde_json::Value>>,
@@ -957,11 +2241,23 @@ pub struct ModelMlbPlayEvent {
     pub index: Option<i64>,
     #[serde(rename = "is_pitch", default, skip_serializing_if = "Option::is_none")]
     pub is_pitch: Option<bool>,
-    #[serde(rename = "pitch_data", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_data",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_data: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    #[serde(rename = "pitch_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_number: Option<i64>,
-    #[serde(rename = "start_time", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_time: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -975,15 +2271,35 @@ pub struct ModelMlbPlayer {
     pub active: Option<bool>,
     #[serde(rename = "bat_side", default, skip_serializing_if = "Option::is_none")]
     pub bat_side: Option<String>,
-    #[serde(rename = "birth_city", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_city",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_city: Option<String>,
-    #[serde(rename = "birth_country", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_country: Option<String>,
-    #[serde(rename = "birth_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_date: Option<String>,
-    #[serde(rename = "current_age", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "current_age",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub current_age: Option<i64>,
-    #[serde(rename = "current_team", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "current_team",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub current_team: Option<ModelMlbTeamRef>,
     #[serde(rename = "full_name", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -991,15 +2307,31 @@ pub struct ModelMlbPlayer {
     pub height: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(rename = "mlb_debut_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "mlb_debut_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub mlb_debut_date: Option<String>,
-    #[serde(rename = "pitch_hand", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hand",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hand: Option<String>,
     #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<String>,
-    #[serde(rename = "position_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "position_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub position_code: Option<String>,
-    #[serde(rename = "primary_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "primary_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub primary_number: Option<String>,
     #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
     pub weight: Option<i64>,
@@ -1009,11 +2341,19 @@ pub struct ModelMlbPlayer {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbPlayerResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "player", default, skip_serializing_if = "Option::is_none")]
     pub player: Option<ModelMlbPlayer>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1023,9 +2363,17 @@ pub struct ModelMlbPlayerResponse {
 pub struct ModelMlbPlayerSuggestion {
     #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
     pub active: Option<bool>,
-    #[serde(rename = "boxscore_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "boxscore_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub boxscore_name: Option<String>,
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
     #[serde(rename = "headshots", default, skip_serializing_if = "Option::is_none")]
     pub headshots: Option<Vec<ModelMlbImageRef>>,
@@ -1035,9 +2383,17 @@ pub struct ModelMlbPlayerSuggestion {
     pub name: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
-    #[serde(rename = "team_tri_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "team_tri_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub team_tri_code: Option<String>,
-    #[serde(rename = "use_last_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "use_last_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub use_last_name: Option<String>,
     #[serde(rename = "use_name", default, skip_serializing_if = "Option::is_none")]
     pub use_name: Option<String>,
@@ -1049,29 +2405,61 @@ pub struct ModelMlbPlayerSuggestion {
 pub struct ModelMlbProspectRanking {
     #[serde(rename = "affiliate", default, skip_serializing_if = "Option::is_none")]
     pub affiliate: Option<String>,
-    #[serde(rename = "affiliate_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "affiliate_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub affiliate_id: Option<i64>,
     #[serde(rename = "age", default, skip_serializing_if = "Option::is_none")]
     pub age: Option<i64>,
     #[serde(rename = "bats", default, skip_serializing_if = "Option::is_none")]
     pub bats: Option<String>,
-    #[serde(rename = "birth_city", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_city",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_city: Option<String>,
-    #[serde(rename = "birth_country", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_country: Option<String>,
-    #[serde(rename = "birth_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_date: Option<String>,
     #[serde(rename = "college", default, skip_serializing_if = "Option::is_none")]
     pub college: Option<String>,
-    #[serde(rename = "draft_pick", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "draft_pick",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub draft_pick: Option<i64>,
-    #[serde(rename = "draft_round", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "draft_round",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub draft_round: Option<String>,
-    #[serde(rename = "draft_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "draft_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub draft_year: Option<i64>,
     #[serde(rename = "eta", default, skip_serializing_if = "Option::is_none")]
     pub eta: Option<String>,
-    #[serde(rename = "headshot_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "headshot_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub headshot_url: Option<String>,
     #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<String>,
@@ -1105,7 +2493,11 @@ pub struct ModelMlbProspectRanking {
 pub struct ModelMlbProspectRankingsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1121,7 +2513,11 @@ pub struct ModelMlbProspectRankingsResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_slug", default, skip_serializing_if = "Option::is_none")]
     pub team_slug: Option<String>,
@@ -1141,9 +2537,17 @@ pub struct ModelMlbProspectStat {
     pub age: Option<i64>,
     #[serde(rename = "average", default, skip_serializing_if = "Option::is_none")]
     pub average: Option<String>,
-    #[serde(rename = "batting_stats", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "batting_stats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub batting_stats: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    #[serde(rename = "blown_saves", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "blown_saves",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub blown_saves: Option<i64>,
     #[serde(rename = "era", default, skip_serializing_if = "Option::is_none")]
     pub era: Option<String>,
@@ -1153,7 +2557,11 @@ pub struct ModelMlbProspectStat {
     pub losses: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "pitching_stats", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitching_stats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitching_stats: Option<std::collections::BTreeMap<String, serde_json::Value>>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<i64>,
@@ -1169,7 +2577,11 @@ pub struct ModelMlbProspectStat {
     pub team: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
-    #[serde(rename = "team_level", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "team_level",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub team_level: Option<String>,
     #[serde(rename = "wins", default, skip_serializing_if = "Option::is_none")]
     pub wins: Option<i64>,
@@ -1181,9 +2593,17 @@ pub struct ModelMlbProspectStat {
 pub struct ModelMlbProspectStatsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "date_range", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "date_range",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub date_range: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1193,7 +2613,11 @@ pub struct ModelMlbProspectStatsResponse {
     pub min_pa: Option<i64>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "player_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_type: Option<String>,
     #[serde(rename = "players", default, skip_serializing_if = "Option::is_none")]
     pub players: Option<Vec<ModelMlbProspectStat>>,
@@ -1201,7 +2625,11 @@ pub struct ModelMlbProspectStatsResponse {
     pub position: Option<String>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
@@ -1225,13 +2653,21 @@ pub struct ModelMlbRecord {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbRosterPlayer {
-    #[serde(rename = "jersey_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "jersey_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub jersey_number: Option<String>,
     #[serde(rename = "person", default, skip_serializing_if = "Option::is_none")]
     pub person: Option<ModelMlbNamedRef>,
     #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<String>,
-    #[serde(rename = "position_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "position_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub position_code: Option<String>,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
@@ -1243,15 +2679,27 @@ pub struct ModelMlbRosterPlayer {
 pub struct ModelMlbRosterResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "players", default, skip_serializing_if = "Option::is_none")]
     pub players: Option<Vec<ModelMlbRosterPlayer>>,
-    #[serde(rename = "roster_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "roster_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub roster_type: Option<String>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
@@ -1265,17 +2713,33 @@ pub struct ModelMlbScheduleResponse {
     pub date: Option<String>,
     #[serde(rename = "end_date", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "games", default, skip_serializing_if = "Option::is_none")]
     pub games: Option<Vec<ModelMlbGameSummary>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "start_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_date: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
-    #[serde(rename = "total_games", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_games",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_games: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1283,15 +2747,27 @@ pub struct ModelMlbScheduleResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbSearchResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "players", default, skip_serializing_if = "Option::is_none")]
     pub players: Option<Vec<ModelMlbPlayerSuggestion>>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "search_terms", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "search_terms",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub search_terms: Option<Vec<ModelMlbTermSuggestion>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "teams", default, skip_serializing_if = "Option::is_none")]
     pub teams: Option<Vec<ModelMlbTeamSuggestion>>,
@@ -1319,13 +2795,21 @@ pub struct ModelMlbStandingsGroup {
 pub struct ModelMlbStandingsResponse {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<ModelMlbStandingsGroup>>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -1335,45 +2819,109 @@ pub struct ModelMlbStandingsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStandingsTeam {
-    #[serde(rename = "away_record", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "away_record",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub away_record: Option<ModelMlbRecord>,
     #[serde(rename = "clinched", default, skip_serializing_if = "Option::is_none")]
     pub clinched: Option<bool>,
-    #[serde(rename = "division_leader", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "division_leader",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub division_leader: Option<bool>,
-    #[serde(rename = "division_rank", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "division_rank",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub division_rank: Option<String>,
-    #[serde(rename = "elimination_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "elimination_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub elimination_number: Option<String>,
-    #[serde(rename = "expected_record", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "expected_record",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub expected_record: Option<ModelMlbRecord>,
-    #[serde(rename = "games_back", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "games_back",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub games_back: Option<String>,
-    #[serde(rename = "games_played", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "games_played",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub games_played: Option<i64>,
-    #[serde(rename = "home_record", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "home_record",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub home_record: Option<ModelMlbRecord>,
-    #[serde(rename = "last_ten_record", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "last_ten_record",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub last_ten_record: Option<ModelMlbRecord>,
-    #[serde(rename = "league_rank", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "league_rank",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub league_rank: Option<String>,
     #[serde(rename = "losses", default, skip_serializing_if = "Option::is_none")]
     pub losses: Option<i64>,
-    #[serde(rename = "magic_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "magic_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub magic_number: Option<String>,
-    #[serde(rename = "run_differential", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "run_differential",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub run_differential: Option<i64>,
-    #[serde(rename = "runs_allowed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runs_allowed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runs_allowed: Option<i64>,
-    #[serde(rename = "runs_scored", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runs_scored",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runs_scored: Option<i64>,
     #[serde(rename = "streak", default, skip_serializing_if = "Option::is_none")]
     pub streak: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<ModelMlbTeamRef>,
-    #[serde(rename = "wild_card_games_back", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "wild_card_games_back",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub wild_card_games_back: Option<String>,
-    #[serde(rename = "winning_percentage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "winning_percentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub winning_percentage: Option<String>,
     #[serde(rename = "wins", default, skip_serializing_if = "Option::is_none")]
     pub wins: Option<i64>,
@@ -1403,31 +2951,67 @@ pub struct ModelMlbStatSplit {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastAbschallengeFilters {
-    #[serde(rename = "ball_strike", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ball_strike",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ball_strike: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "breakeven", default, skip_serializing_if = "Option::is_none")]
     pub breakeven: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "challenge_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "challenge_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub challenge_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "data_counts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "data_counts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_counts: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "data_modes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "data_modes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_modes: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "levels", default, skip_serializing_if = "Option::is_none")]
     pub levels: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "leverage", default, skip_serializing_if = "Option::is_none")]
     pub leverage: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "minimum_challenges", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_challenges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_challenges: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_types: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "seasons", default, skip_serializing_if = "Option::is_none")]
     pub seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "shadow_zones", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shadow_zones",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shadow_zones: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "split_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "split_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub split_year: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "splits", default, skip_serializing_if = "Option::is_none")]
     pub splits: Option<Vec<ModelMlbEnumValue>>,
@@ -1439,37 +3023,81 @@ pub struct ModelMlbStatcastAbschallengeFilters {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastAbschallengesOption {
-    #[serde(rename = "ball_strike", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ball_strike",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ball_strike: Option<String>,
     #[serde(rename = "breakeven", default, skip_serializing_if = "Option::is_none")]
     pub breakeven: Option<String>,
-    #[serde(rename = "challenge_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "challenge_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub challenge_team_ids: Option<Vec<String>>,
-    #[serde(rename = "challenge_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "challenge_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub challenge_type: Option<String>,
-    #[serde(rename = "data_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "data_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub data_count: Option<String>,
     #[serde(rename = "data_mode", default, skip_serializing_if = "Option::is_none")]
     pub data_mode: Option<String>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<String>>,
     #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
     pub level: Option<String>,
     #[serde(rename = "leverage", default, skip_serializing_if = "Option::is_none")]
     pub leverage: Option<String>,
-    #[serde(rename = "min_challenges", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_challenges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_challenges: Option<String>,
-    #[serde(rename = "min_opponent_challenges", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_opponent_challenges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_opponent_challenges: Option<String>,
-    #[serde(rename = "opponent_team_ids", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "opponent_team_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub opponent_team_ids: Option<Vec<String>>,
-    #[serde(rename = "pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_types: Option<Vec<String>>,
     #[serde(rename = "seasons", default, skip_serializing_if = "Option::is_none")]
     pub seasons: Option<Vec<String>>,
-    #[serde(rename = "shadow_zones", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shadow_zones",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shadow_zones: Option<Vec<String>>,
-    #[serde(rename = "split_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "split_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub split_year: Option<String>,
     #[serde(rename = "splits", default, skip_serializing_if = "Option::is_none")]
     pub splits: Option<Vec<String>>,
@@ -1481,13 +3109,21 @@ pub struct ModelMlbStatcastAbschallengesOption {
 pub struct ModelMlbStatcastAbschallengesResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<ModelMlbStatcastAbschallengesOption>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1497,11 +3133,19 @@ pub struct ModelMlbStatcastAbschallengesResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastArmStrengthPlayerResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "throws", default, skip_serializing_if = "Option::is_none")]
     pub throws: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -1517,11 +3161,19 @@ pub struct ModelMlbStatcastArmStrengthPlayerResponse {
 pub struct ModelMlbStatcastArmStrengthResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "min_throws", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_throws",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_throws: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
@@ -1533,7 +3185,11 @@ pub struct ModelMlbStatcastArmStrengthResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<String>,
@@ -1551,11 +3207,19 @@ pub struct ModelMlbStatcastArmStrengthResponse {
 pub struct ModelMlbStatcastArmValueDetailsResponse {
     #[serde(rename = "entity_id", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "plays", default, skip_serializing_if = "Option::is_none")]
     pub plays: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1571,15 +3235,27 @@ pub struct ModelMlbStatcastArmValueResponse {
     pub board: Option<String>,
     #[serde(rename = "end_year", default, skip_serializing_if = "Option::is_none")]
     pub end_year: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
-    #[serde(rename = "key_base_out", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "key_base_out",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub key_base_out: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "minimum_opps", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_opps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_opps: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
@@ -1591,11 +3267,19 @@ pub struct ModelMlbStatcastArmValueResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "split", default, skip_serializing_if = "Option::is_none")]
     pub split: Option<String>,
-    #[serde(rename = "start_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_year: Option<i64>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<String>,
@@ -1603,7 +3287,11 @@ pub struct ModelMlbStatcastArmValueResponse {
     pub total: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub with_team_only: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1613,29 +3301,61 @@ pub struct ModelMlbStatcastArmValueResponse {
 pub struct ModelMlbStatcastBaserunningFilters {
     #[serde(rename = "boards", default, skip_serializing_if = "Option::is_none")]
     pub boards: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
     pub groups: Option<std::collections::BTreeMap<String, Vec<ModelMlbEnumValue>>>,
-    #[serde(rename = "key_base_outs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "key_base_outs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub key_base_outs: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "minimums", default, skip_serializing_if = "Option::is_none")]
     pub minimums: Option<std::collections::BTreeMap<String, Vec<ModelMlbEnumValue>>>,
-    #[serde(rename = "pitch_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prior_pickoffs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prior_pickoffs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prior_pickoffs: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "runner_moved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runner_moved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runner_moved: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "seasons", default, skip_serializing_if = "Option::is_none")]
     pub seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_fields: Option<std::collections::BTreeMap<String, Vec<ModelMlbEnumValue>>>,
     #[serde(rename = "splits", default, skip_serializing_if = "Option::is_none")]
     pub splits: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "target_bases", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "target_bases",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub target_bases: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "teams", default, skip_serializing_if = "Option::is_none")]
     pub teams: Option<Vec<ModelMlbEnumValue>>,
@@ -1649,7 +3369,11 @@ pub struct ModelMlbStatcastBaserunningOption {
     pub board: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
-    #[serde(rename = "key_base_out", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "key_base_out",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub key_base_out: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1657,17 +3381,33 @@ pub struct ModelMlbStatcastBaserunningOption {
     pub n: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "pitch_hand", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hand",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hand: Option<String>,
     #[serde(rename = "prior_pk", default, skip_serializing_if = "Option::is_none")]
     pub prior_pk: Option<String>,
-    #[serde(rename = "runner_moved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runner_moved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runner_moved: Option<String>,
     #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<i64>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<i64>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
@@ -1675,13 +3415,21 @@ pub struct ModelMlbStatcastBaserunningOption {
     pub sort_dir: Option<String>,
     #[serde(rename = "split", default, skip_serializing_if = "Option::is_none")]
     pub split: Option<String>,
-    #[serde(rename = "target_base", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "target_base",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub target_base: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub with_team_only: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1691,7 +3439,11 @@ pub struct ModelMlbStatcastBaserunningOption {
 pub struct ModelMlbStatcastBaserunningResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<ModelMlbStatcastBaserunningOption>,
@@ -1701,7 +3453,11 @@ pub struct ModelMlbStatcastBaserunningResponse {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1715,11 +3471,23 @@ pub struct ModelMlbStatcastBoardResponse {
     pub board: Option<String>,
     #[serde(rename = "end_year", default, skip_serializing_if = "Option::is_none")]
     pub end_year: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "filter_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "filter_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub filter_type: Option<String>,
-    #[serde(rename = "league_average", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "league_average",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub league_average: Option<Vec<serde_json::Value>>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1739,11 +3507,19 @@ pub struct ModelMlbStatcastBoardResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "split", default, skip_serializing_if = "Option::is_none")]
     pub split: Option<String>,
-    #[serde(rename = "start_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_year: Option<i64>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
@@ -1761,13 +3537,25 @@ pub struct ModelMlbStatcastBoardResponse {
 pub struct ModelMlbStatcastCatcherPopTimeResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "min_2b_attempts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_2b_attempts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_2b_attempts: Option<String>,
-    #[serde(rename = "min_3b_attempts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_3b_attempts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_3b_attempts: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
@@ -1777,7 +3565,11 @@ pub struct ModelMlbStatcastCatcherPopTimeResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<String>,
@@ -1793,7 +3585,11 @@ pub struct ModelMlbStatcastCatcherPopTimeResponse {
 pub struct ModelMlbStatcastCatcherStanceResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
@@ -1801,23 +3597,43 @@ pub struct ModelMlbStatcastCatcherStanceResponse {
     pub group_by: Option<Vec<String>>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_pitches: Option<String>,
-    #[serde(rename = "min_results", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_results",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_results: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1831,7 +3647,11 @@ pub struct ModelMlbStatcastCatcherStanceResponse {
 pub struct ModelMlbStatcastCatcherThrowingDetailsResponse {
     #[serde(rename = "entity_id", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1839,7 +3659,11 @@ pub struct ModelMlbStatcastCatcherThrowingDetailsResponse {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1851,31 +3675,55 @@ pub struct ModelMlbStatcastCatcherThrowingDetailsResponse {
 pub struct ModelMlbStatcastCatcherThrowingResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "minimum_attempts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_attempts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_attempts: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "split", default, skip_serializing_if = "Option::is_none")]
     pub split: Option<String>,
-    #[serde(rename = "target_base", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "target_base",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub target_base: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
@@ -1883,7 +3731,11 @@ pub struct ModelMlbStatcastCatcherThrowingResponse {
     pub total: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub with_team_only: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1895,9 +3747,17 @@ pub struct ModelMlbStatcastFieldingRunValueResponse {
     pub board: Option<String>,
     #[serde(rename = "date_end", default, skip_serializing_if = "Option::is_none")]
     pub date_end: Option<String>,
-    #[serde(rename = "date_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "date_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub date_start: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
@@ -1907,7 +3767,11 @@ pub struct ModelMlbStatcastFieldingRunValueResponse {
     pub limit: Option<i64>,
     #[serde(rename = "minimum", default, skip_serializing_if = "Option::is_none")]
     pub minimum: Option<String>,
-    #[serde(rename = "minimum_split", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_split",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_split: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
@@ -1915,15 +3779,27 @@ pub struct ModelMlbStatcastFieldingRunValueResponse {
     pub position: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "teams", default, skip_serializing_if = "Option::is_none")]
     pub teams: Option<Vec<String>>,
@@ -1937,7 +3813,11 @@ pub struct ModelMlbStatcastFieldingRunValueResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastFirstBaseReceivingDetailsResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1947,7 +3827,11 @@ pub struct ModelMlbStatcastFirstBaseReceivingDetailsResponse {
     pub player_id: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1959,15 +3843,27 @@ pub struct ModelMlbStatcastFirstBaseReceivingDetailsResponse {
 pub struct ModelMlbStatcastFirstBaseReceivingResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<String>>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
     #[serde(rename = "minimum", default, skip_serializing_if = "Option::is_none")]
     pub minimum: Option<String>,
-    #[serde(rename = "minimum_split", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_split",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_split: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
@@ -1977,11 +3873,23 @@ pub struct ModelMlbStatcastFirstBaseReceivingResponse {
     pub seasons: Option<Vec<String>>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "sort_direction", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_direction",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_direction: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "split_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "split_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub split_year: Option<String>,
     #[serde(rename = "splits", default, skip_serializing_if = "Option::is_none")]
     pub splits: Option<Vec<String>>,
@@ -1995,7 +3903,11 @@ pub struct ModelMlbStatcastFirstBaseReceivingResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastPercentileFilter {
-    #[serde(rename = "comparator", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "comparator",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub comparator: Option<String>,
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
@@ -2007,15 +3919,27 @@ pub struct ModelMlbStatcastPercentileFilter {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastPlayerDetailsResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<String>,
-    #[serde(rename = "player_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_type: Option<String>,
     #[serde(rename = "plays", default, skip_serializing_if = "Option::is_none")]
     pub plays: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2027,7 +3951,11 @@ pub struct ModelMlbStatcastPlayerDetailsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -2043,7 +3971,11 @@ pub struct ModelMlbStatcastResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<i64>,
@@ -2105,29 +4037,57 @@ pub struct ModelMlbStatcastRunningGameDetailsOption {
     pub game_type: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_pitches: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "pitch_hand", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hand",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hand: Option<String>,
     #[serde(rename = "prior_pk", default, skip_serializing_if = "Option::is_none")]
     pub prior_pk: Option<String>,
-    #[serde(rename = "runner_moved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runner_moved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runner_moved: Option<String>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<i64>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<i64>,
     #[serde(rename = "split", default, skip_serializing_if = "Option::is_none")]
     pub split: Option<String>,
-    #[serde(rename = "target_base", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "target_base",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub target_base: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub with_team_only: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -2139,7 +4099,11 @@ pub struct ModelMlbStatcastRunningGameDetailsResponse {
     pub board: Option<String>,
     #[serde(rename = "entity_id", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<ModelMlbStatcastRunningGameDetailsOption>,
@@ -2149,7 +4113,11 @@ pub struct ModelMlbStatcastRunningGameDetailsResponse {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2161,23 +4129,55 @@ pub struct ModelMlbStatcastRunningGameDetailsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastRunningGameFilters {
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "minimum_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_pitches: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "pitch_hands", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hands",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hands: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "prior_pickoffs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prior_pickoffs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prior_pickoffs: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "runner_moved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runner_moved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runner_moved: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "seasons", default, skip_serializing_if = "Option::is_none")]
     pub seasons: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "sort_directions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_directions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_directions: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "sort_fields", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_fields",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_fields: Option<Vec<ModelMlbEnumValue>>,
-    #[serde(rename = "target_bases", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "target_bases",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub target_bases: Option<Vec<ModelMlbEnumValue>>,
     #[serde(rename = "teams", default, skip_serializing_if = "Option::is_none")]
     pub teams: Option<Vec<ModelMlbEnumValue>>,
@@ -2193,21 +4193,41 @@ pub struct ModelMlbStatcastRunningGameOption {
     pub game_type: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_pitches: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "pitch_hand", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hand",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hand: Option<String>,
     #[serde(rename = "prior_pk", default, skip_serializing_if = "Option::is_none")]
     pub prior_pk: Option<String>,
-    #[serde(rename = "runner_moved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runner_moved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runner_moved: Option<String>,
     #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<i64>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<i64>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
@@ -2215,13 +4235,21 @@ pub struct ModelMlbStatcastRunningGameOption {
     pub sort_dir: Option<String>,
     #[serde(rename = "split", default, skip_serializing_if = "Option::is_none")]
     pub split: Option<String>,
-    #[serde(rename = "target_base", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "target_base",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub target_base: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "with_team_only", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "with_team_only",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub with_team_only: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -2231,7 +4259,11 @@ pub struct ModelMlbStatcastRunningGameOption {
 pub struct ModelMlbStatcastRunningGameResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<ModelMlbStatcastRunningGameOption>,
@@ -2241,7 +4273,11 @@ pub struct ModelMlbStatcastRunningGameResponse {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2253,15 +4289,31 @@ pub struct ModelMlbStatcastRunningGameResponse {
 pub struct ModelMlbStatcastSprintSpeedResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "max_season", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "max_season",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub max_season: Option<String>,
-    #[serde(rename = "min_season", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_season",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_season: Option<String>,
-    #[serde(rename = "minimum_runs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_runs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_runs: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
@@ -2273,7 +4325,11 @@ pub struct ModelMlbStatcastSprintSpeedResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<String>,
@@ -2287,7 +4343,11 @@ pub struct ModelMlbStatcastSprintSpeedResponse {
 pub struct ModelMlbStatcastSprintSpeedTeamsResponse {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -2301,7 +4361,11 @@ pub struct ModelMlbStatcastSprintSpeedTeamsResponse {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
@@ -2313,9 +4377,17 @@ pub struct ModelMlbStatcastSprintSpeedTeamsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastTopPerformerCard {
-    #[serde(rename = "complete_leaderboard_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "complete_leaderboard_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub complete_leaderboard_url: Option<String>,
-    #[serde(rename = "definition_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "definition_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub definition_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -2323,7 +4395,11 @@ pub struct ModelMlbStatcastTopPerformerCard {
     pub leaders: Option<Vec<ModelMlbStatcastTopPerformerLeader>>,
     #[serde(rename = "metric", default, skip_serializing_if = "Option::is_none")]
     pub metric: Option<String>,
-    #[serde(rename = "player_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_type: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -2333,19 +4409,35 @@ pub struct ModelMlbStatcastTopPerformerCard {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastTopPerformerLeader {
-    #[serde(rename = "headshot_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "headshot_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub headshot_url: Option<String>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<String>,
-    #[serde(rename = "player_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_name: Option<String>,
-    #[serde(rename = "player_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_url: Option<String>,
     #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
     pub rank: Option<i64>,
     #[serde(rename = "team_id", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<String>,
-    #[serde(rename = "team_logo_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "team_logo_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub team_logo_url: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -2355,13 +4447,25 @@ pub struct ModelMlbStatcastTopPerformerLeader {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastTopPerformersResponse {
-    #[serde(rename = "card_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "card_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub card_count: Option<i64>,
     #[serde(rename = "cards", default, skip_serializing_if = "Option::is_none")]
     pub cards: Option<Vec<ModelMlbStatcastTopPerformerCard>>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "year", default, skip_serializing_if = "Option::is_none")]
     pub year: Option<i64>,
@@ -2371,7 +4475,11 @@ pub struct ModelMlbStatcastTopPerformersResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatsResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "group", default, skip_serializing_if = "Option::is_none")]
     pub group: Option<String>,
@@ -2383,7 +4491,11 @@ pub struct ModelMlbStatsResponse {
     pub player_id: Option<i64>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "splits", default, skip_serializing_if = "Option::is_none")]
     pub splits: Option<Vec<ModelMlbStatSplit>>,
@@ -2399,7 +4511,11 @@ pub struct ModelMlbStatsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbTeam {
-    #[serde(rename = "abbreviation", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "abbreviation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub abbreviation: Option<String>,
     #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
     pub active: Option<bool>,
@@ -2407,13 +4523,21 @@ pub struct ModelMlbTeam {
     pub club_name: Option<String>,
     #[serde(rename = "division", default, skip_serializing_if = "Option::is_none")]
     pub division: Option<ModelMlbNamedRef>,
-    #[serde(rename = "first_year_of_play", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "first_year_of_play",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub first_year_of_play: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "league", default, skip_serializing_if = "Option::is_none")]
     pub league: Option<ModelMlbNamedRef>,
-    #[serde(rename = "location_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "location_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub location_name: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -2431,19 +4555,33 @@ pub struct ModelMlbTeamBoxscore {
     pub batters: Option<Vec<i64>>,
     #[serde(rename = "pitchers", default, skip_serializing_if = "Option::is_none")]
     pub pitchers: Option<Vec<i64>>,
-    #[serde(rename = "players_used", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "players_used",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub players_used: Option<i64>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<ModelMlbTeamRef>,
-    #[serde(rename = "team_stats", default, skip_serializing_if = "Option::is_none")]
-    pub team_stats: Option<std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(
+        rename = "team_stats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub team_stats: Option<
+        std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>>,
+    >,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbTeamRef {
-    #[serde(rename = "abbreviation", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "abbreviation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub abbreviation: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
@@ -2457,9 +4595,17 @@ pub struct ModelMlbTeamRef {
 pub struct ModelMlbTeamSuggestion {
     #[serde(rename = "club_name", default, skip_serializing_if = "Option::is_none")]
     pub club_name: Option<String>,
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
-    #[serde(rename = "franchise_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "franchise_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub franchise_name: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
@@ -2481,11 +4627,19 @@ pub struct ModelMlbTeamSuggestion {
 pub struct ModelMlbTeamsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "teams", default, skip_serializing_if = "Option::is_none")]
     pub teams: Option<Vec<ModelMlbTeam>>,
@@ -2495,7 +4649,11 @@ pub struct ModelMlbTeamsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbTermSuggestion {
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -2505,7 +4663,11 @@ pub struct ModelMlbTermSuggestion {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbTopicSuggestion {
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
     #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
     pub fields: Option<Vec<i64>>,
@@ -2521,9 +4683,17 @@ pub struct ModelMlbTopicSuggestion {
 pub struct ModelMlbTransaction {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
-    #[serde(rename = "effective_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "effective_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub effective_date: Option<String>,
     #[serde(rename = "from_team", default, skip_serializing_if = "Option::is_none")]
     pub from_team: Option<ModelMlbTeamRef>,
@@ -2545,13 +4715,29 @@ pub struct ModelMlbTransactionsResponse {
     pub count: Option<i64>,
     #[serde(rename = "end_date", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "start_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_date: Option<String>,
-    #[serde(rename = "transactions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "transactions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub transactions: Option<Vec<ModelMlbTransaction>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -2761,27 +4947,55 @@ pub struct ModelMlbStatcastArmAngleResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "date_end", default, skip_serializing_if = "Option::is_none")]
     pub date_end: Option<String>,
-    #[serde(rename = "date_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "date_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub date_start: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<String>>,
     #[serde(rename = "group_by", default, skip_serializing_if = "Option::is_none")]
     pub group_by: Option<Vec<String>>,
-    #[serde(rename = "league_average", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "league_average",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub league_average: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
     #[serde(rename = "min", default, skip_serializing_if = "Option::is_none")]
     pub min: Option<String>,
-    #[serde(rename = "min_group_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_group_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_group_pitches: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "pitch_hand", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_hand",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_hand: Option<String>,
-    #[serde(rename = "pitch_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_types: Option<Vec<String>>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -2791,7 +5005,11 @@ pub struct ModelMlbStatcastArmAngleResponseDoc {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "teams", default, skip_serializing_if = "Option::is_none")]
     pub teams: Option<Vec<String>>,
@@ -2867,31 +5085,59 @@ pub struct ModelMlbStatcastBatTrackingResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "date_end", default, skip_serializing_if = "Option::is_none")]
     pub date_end: Option<String>,
-    #[serde(rename = "date_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "date_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub date_start: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "min_group_swings", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_group_swings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_group_swings: Option<String>,
-    #[serde(rename = "min_swings", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_swings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_swings: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2905,9 +5151,17 @@ pub struct ModelMlbStatcastBatTrackingResponseDoc {
 pub struct ModelMlbStatcastBattedBallResponseDoc {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<String>>,
-    #[serde(rename = "league_average", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "league_average",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub league_average: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "min", default, skip_serializing_if = "Option::is_none")]
     pub min: Option<String>,
@@ -2917,7 +5171,11 @@ pub struct ModelMlbStatcastBattedBallResponseDoc {
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "seasons", default, skip_serializing_if = "Option::is_none")]
     pub seasons: Option<Vec<String>>,
-    #[serde(rename = "show_league_average", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "show_league_average",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_league_average: Option<bool>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2931,7 +5189,11 @@ pub struct ModelMlbStatcastBattedBallResponseDoc {
 pub struct ModelMlbStatcastBirthdayIndexResponseDoc {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -2941,17 +5203,33 @@ pub struct ModelMlbStatcastBirthdayIndexResponseDoc {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "show_inactives", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "show_inactives",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_inactives: Option<bool>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "today_batters", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "today_batters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub today_batters: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "today_pitchers", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "today_pitchers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub today_pitchers: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2979,7 +5257,11 @@ pub struct ModelMlbStatcastCatcherBlockingDetailsResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "entity_id", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -2987,7 +5269,11 @@ pub struct ModelMlbStatcastCatcherBlockingDetailsResponseDoc {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -2999,7 +5285,11 @@ pub struct ModelMlbStatcastCatcherBlockingDetailsResponseDoc {
 pub struct ModelMlbStatcastCatcherBlockingResponseDoc {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
@@ -3007,7 +5297,11 @@ pub struct ModelMlbStatcastCatcherBlockingResponseDoc {
     pub minimum: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3023,7 +5317,11 @@ pub struct ModelMlbStatcastCatcherFramingDetailsResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "entity_id", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -3031,7 +5329,11 @@ pub struct ModelMlbStatcastCatcherFramingDetailsResponseDoc {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3043,7 +5345,11 @@ pub struct ModelMlbStatcastCatcherFramingDetailsResponseDoc {
 pub struct ModelMlbStatcastCatcherFramingResponseDoc {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
@@ -3053,7 +5359,11 @@ pub struct ModelMlbStatcastCatcherFramingResponseDoc {
     pub offset: Option<i64>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3153,7 +5463,11 @@ pub struct ModelMlbStatcastHomeRunsDetailsResponseDoc {
     pub cat: Option<String>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<String>,
-    #[serde(rename = "player_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_type: Option<String>,
     #[serde(rename = "plays", default, skip_serializing_if = "Option::is_none")]
     pub plays: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3173,7 +5487,11 @@ pub struct ModelMlbStatcastHomeRunsResponseDoc {
     pub cat: Option<String>,
     #[serde(rename = "min", default, skip_serializing_if = "Option::is_none")]
     pub min: Option<String>,
-    #[serde(rename = "player_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_type: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3209,7 +5527,11 @@ pub struct ModelMlbStatcastParkFactorsResponseDoc {
 pub struct ModelMlbStatcastPercentileResponseDoc {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<Vec<ModelMlbStatcastPercentileFilter>>,
@@ -3223,7 +5545,11 @@ pub struct ModelMlbStatcastPercentileResponseDoc {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "team", default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
@@ -3239,11 +5565,19 @@ pub struct ModelMlbStatcastPercentileResponseDoc {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastPitchArsenalDetailsResponseDoc {
-    #[serde(rename = "pitch_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_type: Option<String>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<String>,
-    #[serde(rename = "player_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "player_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub player_type: Option<String>,
     #[serde(rename = "plays", default, skip_serializing_if = "Option::is_none")]
     pub plays: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3261,7 +5595,11 @@ pub struct ModelMlbStatcastPitchArsenalResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "min_pa", default, skip_serializing_if = "Option::is_none")]
     pub min_pa: Option<String>,
-    #[serde(rename = "min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_pitches: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3281,7 +5619,11 @@ pub struct ModelMlbStatcastPitchArsenalsResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "hand", default, skip_serializing_if = "Option::is_none")]
     pub hand: Option<String>,
-    #[serde(rename = "min_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "min_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_pitches: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3303,7 +5645,11 @@ pub struct ModelMlbStatcastPitchMovementResponseDoc {
     pub hand: Option<String>,
     #[serde(rename = "min", default, skip_serializing_if = "Option::is_none")]
     pub min: Option<String>,
-    #[serde(rename = "pitch_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pitch_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pitch_type: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3323,9 +5669,17 @@ pub struct ModelMlbStatcastPitchTempoPlayerResponseDoc {
     pub game_type: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3341,13 +5695,25 @@ pub struct ModelMlbStatcastPitchTempoResponseDoc {
     pub board: Option<String>,
     #[serde(rename = "game_type", default, skip_serializing_if = "Option::is_none")]
     pub game_type: Option<String>,
-    #[serde(rename = "minimum_pitches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minimum_pitches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minimum_pitches: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3399,7 +5765,11 @@ pub struct ModelMlbStatcastResponseDoc {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastRollingResponseDoc {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<ModelMlbStatcastRollingGroup>>,
@@ -3409,7 +5779,11 @@ pub struct ModelMlbStatcastRollingResponseDoc {
     pub metric: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3489,9 +5863,17 @@ pub struct ModelMlbStatcastSwingPathResponseDoc {
     pub game_type: Option<String>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "season_end", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_end",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_end: Option<String>,
-    #[serde(rename = "season_start", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_start",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_start: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3504,12 +5886,25 @@ pub struct ModelMlbStatcastSwingPathResponseDoc {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMlbStatcastSwingTimingDetailsResponseDoc {
     #[serde(rename = "details", default, skip_serializing_if = "Option::is_none")]
-    pub details: Option<std::collections::BTreeMap<String, Vec<std::collections::BTreeMap<String, serde_json::Value>>>>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    pub details: Option<
+        std::collections::BTreeMap<
+            String,
+            Vec<std::collections::BTreeMap<String, serde_json::Value>>,
+        >,
+    >,
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "row_id", default, skip_serializing_if = "Option::is_none")]
     pub row_id: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -3523,7 +5918,11 @@ pub struct ModelMlbStatcastSwingTimingDetailsResponseDoc {
 pub struct ModelMlbStatcastSwingTimingResponseDoc {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "game_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "game_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub game_types: Option<Vec<String>>,
     #[serde(rename = "rows", default, skip_serializing_if = "Option::is_none")]
     pub rows: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -3555,7 +5954,11 @@ pub struct ModelMlbStatcastTopPerformersResponseDoc {
 pub struct ModelMlbStatcastYearToYearResponseDoc {
     #[serde(rename = "board", default, skip_serializing_if = "Option::is_none")]
     pub board: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "group", default, skip_serializing_if = "Option::is_none")]
     pub group: Option<String>,
@@ -3571,7 +5974,11 @@ pub struct ModelMlbStatcastYearToYearResponseDoc {
     pub sort: Option<String>,
     #[serde(rename = "sort_dir", default, skip_serializing_if = "Option::is_none")]
     pub sort_dir: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
