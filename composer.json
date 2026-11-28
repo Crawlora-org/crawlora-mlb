@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/mlb",
+  "description": "Crawlora MLB API client with 66 endpoints for game schedules and details, box scores, standings, player and team statistics, news, and league discovery",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "mlb",
+    "mlb-api",
+    "mlb-scraper",
+    "mlb-data",
+    "mlb-game-schedules-details",
+    "mlb-box-scores",
+    "mlb-standings",
+    "mlb-player-team-statistics",
+    "mlb-news",
+    "mlb-league-discovery"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Mlb\\": "php/src/Crawlora/Mlb/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Mlb\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-mlb",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-php-api-docs"
+  }
+}

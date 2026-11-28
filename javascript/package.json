@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/mlb",
+  "version": "0.1.0",
+  "description": "Crawlora MLB API client with 66 endpoints for game schedules and details, box scores, standings, player and team statistics, news, and league discovery",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-mlb/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "mlb", "mlb-api", "mlb-scraper", "mlb-data", "mlb-game-schedules-details", "mlb-box-scores", "mlb-standings", "mlb-player-team-statistics", "mlb-news", "mlb-league-discovery"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-mlb",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
