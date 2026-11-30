@@ -2,7 +2,7 @@
 
 This reference lists all 66 public MLB API endpoints exposed by the JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust clients, including the `@crawlora-org/mlb`, `crawlora-mlb`, and `crawlora-mlb` packages. The clients call Crawlora's hosted API. Set `CRAWLORA_API_KEY` to a key for your Crawlora account before making requests. Service usage is billed under that account. These clients do not run a browser or scrape MLB locally; Crawlora is independent from and not endorsed by MLB or its owners.
 
-The package tracks the public API contract revision `sha256:116cfa4b90f943dd7fbb17babe0207a96736f523debd05025905cc79155cbc0f` bundled with release `0.1.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
+The package tracks the public API contract revision `sha256:43340c8b33fa6f96b70c565b0f9f4af6ccfbfaaed2ba8c52a704ae12a790f827` bundled with release `0.2.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
 
 All language packages expose the selected public API operations in the bundled contract. JavaScript uses camelCase methods, Python and Rust use snake_case methods. JavaScript, Python, and Rust methods are grouped under `mlb`; Rust uses typed parameter structs and returns the complete HTTP response.
 

@@ -2,11 +2,11 @@
   "api_path_prefix": "/mlb/",
   "async_class_name": "AsyncMLBClient",
   "class_name": "MLBClient",
-  "contract_revision": "sha256:116cfa4b90f943dd7fbb17babe0207a96736f523debd05025905cc79155cbc0f",
+  "contract_revision": "sha256:43340c8b33fa6f96b70c565b0f9f4af6ccfbfaaed2ba8c52a704ae12a790f827",
   "display_name": "MLB",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-mlb",
-  "golang_version": "0.1.0",
+  "golang_version": "0.2.0",
   "group_name": "mlb",
   "java_description": "Java client for Crawlora's hosted MLB API, with game schedules and details, box scores, standings, player and team statistics, news, and league discovery. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-mlb",
@@ -17,10 +17,27 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-mlb",
   "platform": "mlb",
   "python_name": "crawlora-mlb",
+  "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: mlb-statcast-top-performers."
+      ],
+      "date": "2026-11-30",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial MLB platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `sha256:116cfa4b90f943dd7fbb17babe0207a96736f523debd05025905cc79155cbc0f`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.0"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-mlb",
   "ruby_gem_name": "crawlora-mlb",
   "rust_crate_name": "crawlora-mlb",
   "rust_module_name": "crawlora_mlb",
-  "source_contract_sha256": "6d9ad367d456c0d032894f04848a710659280844d5a58fd4259dde6690027a48",
-  "version": "0.1.0"
+  "source_contract_sha256": "94666cc0ac9c790e6660ad6124069f4bcfa133d995b1ce371a8674f716e280a4",
+  "version": "0.2.0"
 }

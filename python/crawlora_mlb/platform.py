@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class MLBClient(CrawloraClient):
     """Synchronous MLB API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-mlb-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-mlb-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def discovery(self, **params: Any) -> Any:
@@ -409,7 +409,7 @@ class MLBClient(CrawloraClient):
 class AsyncMLBClient(AsyncCrawloraClient):
     """Asynchronous MLB API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-mlb-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-mlb-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def discovery(self, **params: Any) -> Any:

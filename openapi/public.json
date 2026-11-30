@@ -4393,6 +4393,10 @@
         "headshot_url": {
           "type": "string"
         },
+        "pitch_type": {
+          "description": "PitchType is the pitch a pitch-level card ranks (for example\n\"Slider\" on swing_timing_miss_distance); empty on player-level cards.",
+          "type": "string"
+        },
         "player_id": {
           "type": "string"
         },

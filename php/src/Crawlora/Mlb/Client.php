@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'mlb';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 66;
     public const OPERATION_IDS = ["mlb-discovery", "mlb-editorial-feed", "mlb-game", "mlb-game-boxscore", "mlb-game-play-by-play", "mlb-league-leaders", "mlb-league-stats", "mlb-player", "mlb-player-stats", "mlb-prospect-rankings", "mlb-prospect-stats", "mlb-schedule", "mlb-search", "mlb-standings", "mlb-statcast", "mlb-statcast-abs-challenges", "mlb-statcast-active-spin", "mlb-statcast-arm-angle", "mlb-statcast-arm-strength", "mlb-statcast-arm-strength-player", "mlb-statcast-arm-value", "mlb-statcast-arm-value-details", "mlb-statcast-baserunning", "mlb-statcast-bat-tracking", "mlb-statcast-batted-ball", "mlb-statcast-birthday-index", "mlb-statcast-catcher-blocking", "mlb-statcast-catcher-blocking-details", "mlb-statcast-catcher-framing", "mlb-statcast-catcher-framing-details", "mlb-statcast-catcher-pop-time", "mlb-statcast-catcher-stance", "mlb-statcast-catcher-throwing", "mlb-statcast-catcher-throwing-details", "mlb-statcast-expected", "mlb-statcast-fielding-run-value", "mlb-statcast-first-base-receiving", "mlb-statcast-first-base-receiving-details", "mlb-statcast-home-runs", "mlb-statcast-home-runs-details", "mlb-statcast-oaa", "mlb-statcast-park-factors", "mlb-statcast-percentile", "mlb-statcast-pitch-arsenal", "mlb-statcast-pitch-arsenal-details", "mlb-statcast-pitch-arsenals", "mlb-statcast-pitch-movement", "mlb-statcast-pitch-tempo", "mlb-statcast-pitch-tempo-player", "mlb-statcast-pitch-timer", "mlb-statcast-player-details", "mlb-statcast-rolling", "mlb-statcast-run-value", "mlb-statcast-running-game", "mlb-statcast-running-game-details", "mlb-statcast-sprint-speed", "mlb-statcast-sprint-speed-teams", "mlb-statcast-swing-path", "mlb-statcast-swing-timing", "mlb-statcast-swing-timing-details", "mlb-statcast-top-performers", "mlb-statcast-year-to-year", "mlb-team-roster", "mlb-team-stats", "mlb-teams", "mlb-transactions"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-mlb-php/0.1.0',
+            'User-Agent: crawlora-mlb-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

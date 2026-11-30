@@ -4415,6 +4415,12 @@ pub struct ModelMlbStatcastTopPerformerLeader {
         skip_serializing_if = "Option::is_none"
     )]
     pub headshot_url: Option<String>,
+    #[serde(
+        rename = "pitch_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pitch_type: Option<String>,
     #[serde(rename = "player_id", default, skip_serializing_if = "Option::is_none")]
     pub player_id: Option<String>,
     #[serde(

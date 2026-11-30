@@ -200,6 +200,7 @@ ModelMlbStatcastTopPerformerCard = TypedDict('ModelMlbStatcastTopPerformerCard',
 
 ModelMlbStatcastTopPerformerLeader = TypedDict('ModelMlbStatcastTopPerformerLeader', {
     'headshot_url': NotRequired[str],
+    'pitch_type': NotRequired[str],
     'player_id': NotRequired[str],
     'player_name': NotRequired[str],
     'player_url': NotRequired[str],

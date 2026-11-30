@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted MLB API. Access 66 API endpoint
 - Python: [`crawlora-mlb`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-mlb`](go.mod)
 - Ruby: [`crawlora-mlb`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-mlb:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-mlb:0.2.0`](java/README.md)
 - PHP: [`crawlora/mlb`](php/README.md)
 - Rust: [`crawlora-mlb`](rust/README.md)
 

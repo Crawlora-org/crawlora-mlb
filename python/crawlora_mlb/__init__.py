@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = MLBClient
 AsyncClient = AsyncMLBClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'MLB'
 PLATFORM = 'mlb'
-CONTRACT_REVISION = 'sha256:116cfa4b90f943dd7fbb17babe0207a96736f523debd05025905cc79155cbc0f'
+CONTRACT_REVISION = 'sha256:43340c8b33fa6f96b70c565b0f9f4af6ccfbfaaed2ba8c52a704ae12a790f827'
 
 __all__ = [
     "MLBClient", "AsyncMLBClient", "Client", "AsyncClient",

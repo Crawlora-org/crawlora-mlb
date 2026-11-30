@@ -9,7 +9,7 @@ import {
 
 export class MLBClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-mlb-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-mlb-js/0.2.0" });
     this["discovery"] = (...args) => this.request("mlb-discovery", ...args);
     this["editorialFeed"] = (...args) => this.request("mlb-editorial-feed", ...args);
     this["game"] = (...args) => this.request("mlb-game", ...args);
@@ -88,5 +88,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default MLBClient;

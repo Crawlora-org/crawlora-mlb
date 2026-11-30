@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+- Updated operation contracts: mlb-statcast-top-performers.
+
 ## 0.1.0 — 2026-10-07
 
 - Initial MLB platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.

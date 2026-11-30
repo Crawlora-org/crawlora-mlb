@@ -175,6 +175,7 @@ export interface ModelMlbStatcastTopPerformerCard {
 
 export interface ModelMlbStatcastTopPerformerLeader {
   "headshot_url"?: string;
+  "pitch_type"?: string;
   "player_id"?: string;
   "player_name"?: string;
   "player_url"?: string;
