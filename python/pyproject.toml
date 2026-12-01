@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-mlb"
 version = "0.2.0"
-description = "Crawlora MLB API client with 66 endpoints for game schedules and details, box scores, standings, player and team statistics, news, and league discovery"
+description = "Python client for Crawlora's hosted MLB API. Access game schedules and details, box scores, standings, player and team statistics, news, and league discovery."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "mlb", "mlb-api", "mlb-scraper", "mlb-data", "mlb-game-schedules-details", "mlb-box-scores", "mlb-standings", "mlb-player-team-statistics", "mlb-news", "mlb-league-discovery"]
 requires-python = ">=3.10"

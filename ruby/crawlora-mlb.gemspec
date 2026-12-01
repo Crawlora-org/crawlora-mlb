@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-mlb"
   spec.version = Crawlora::Mlb::VERSION
   spec.summary = "MLB API client for Crawlora (66 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted MLB API. Covers game schedules and details, box scores, standings, player and team statistics, news, and league discovery across 66 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted MLB API. Access game schedules and details, box scores, standings, player and team statistics, news, and league discovery. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

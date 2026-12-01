@@ -2,6 +2,8 @@
 
 This PHP package calls Crawlora's hosted MLB API at `https://api.crawlora.net/api/v1`. It exposes 66 endpoints covering game schedules and details, box scores, standings, player and team statistics, news, and league discovery. It does not call or scrape MLB directly. Requests require a Crawlora API key and use your Crawlora account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-php-playground) · [Sign up](https://crawlora.net/signup?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-php-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-php-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mlb-php-pricing)
+
 ## Install
 
 ```sh
